@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>To-Do App</title>
+</head>
+<body>
+
+<h2>My To-Do List</h2>
+
+<form action="/add" method="post">
+    <input type="text" name="title" required>
+    <button type="submit">Add Task</button>
+</form>
+
+<ul>
+    {% for task in tasks %}
+        <li>
+            {{ task['title'] }}
+            <a href="/delete/{{ task['id'] }}">❌</a>
+        </li>
+    {% endfor %}
+</ul>
+
+</body>
+</html>
